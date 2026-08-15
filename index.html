@@ -38,13 +38,28 @@
         <p class="status"><span class="dot"></span> Coming to the App Store</p>
       </div>
 
-      <picture>
-        <img class="shot"
-             src="shots/dashboard.webp"
-             srcset="shots/dashboard.webp 1x, shots/dashboard@2x.webp 2x"
-             width="330" height="717"
-             alt="The Shred dashboard: today's weight at 199.8 lbs, a fuel card showing 256 calories remaining of a 2,146 target, and protein, carbohydrate and fat rings beneath it.">
-      </picture>
+      <!-- The phone is drawn in CSS, not photographed. The four stacked edges give the body a
+           side wall once it turns; without them the tilt shows a hollow. -->
+      <div class="phone near-left">
+        <div class="phone-body">
+          <span class="phone-edge" style="--z:.25"></span>
+          <span class="phone-edge" style="--z:.5"></span>
+          <span class="phone-edge" style="--z:.75"></span>
+          <span class="phone-edge" style="--z:1"></span>
+          <span class="phone-keys"></span>
+          <span class="phone-power"></span>
+          <div class="phone-glass">
+            <div class="phone-screen">
+              <img src="shots/dashboard.webp"
+                   srcset="shots/dashboard.webp 1x, shots/dashboard@2x.webp 2x"
+                   width="330" height="717" fetchpriority="high"
+                   alt="The Shred dashboard: today's weight at 199.8 lbs, a fuel card showing 256 calories remaining of a 2,146 target, and protein, carbohydrate and fat rings beneath it.">
+              <span class="phone-island"></span>
+              <span class="phone-glare"></span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -84,6 +99,70 @@
              width="330" height="717" loading="lazy"
              alt="An explainer sheet breaking a daily calorie target down into resting burn, activity and the chosen deficit.">
         <figcaption><b>No mystery targets</b>Tap the number and it takes itself apart: resting burn, what your activity adds, and the deficit you asked for.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap wrist">
+    <div class="narrow">
+      <h2>And on your wrist</h2>
+      <p class="muted">
+        The watch app holds no log of its own and works nothing out. Every figure on it was
+        calculated on the iPhone and sent over, so the two can never quietly disagree about how
+        your day is going.
+      </p>
+    </div>
+
+    <div class="wrist-grid">
+      <figure>
+        <div class="watch">
+          <div class="watch-body">
+            <span class="watch-crown"></span>
+            <span class="watch-button"></span>
+            <div class="watch-screen">
+              <img src="shots/watch-water.webp"
+                   srcset="shots/watch-water.webp 1x, shots/watch-water@2x.webp 2x"
+                   width="208" height="248" loading="lazy"
+                   alt="The watch water page: a filled glass reading 8 of 8, with an Add a glass button beneath it.">
+              <span class="watch-glare"></span>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>A glass, from the wrist</b>One tap. The phone does the counting and sends the new total back.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="watch">
+          <div class="watch-body">
+            <span class="watch-crown"></span>
+            <span class="watch-button"></span>
+            <div class="watch-screen">
+              <img src="shots/watch-log.webp"
+                   srcset="shots/watch-log.webp 1x, shots/watch-log@2x.webp 2x"
+                   width="208" height="248" loading="lazy"
+                   alt="The watch log page: a Quick calories row that turns with the crown, above a list of usual foods showing Greek Yogurt and Berries at 340 and Chicken Stir Fry at 580.">
+              <span class="watch-glare"></span>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>The foods you actually eat</b>Your usual meals, ready to log, plus a number you can dial in with the crown for everything else.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="watch">
+          <div class="watch-body">
+            <span class="watch-crown"></span>
+            <span class="watch-button"></span>
+            <div class="watch-screen">
+              <img src="shots/watch-progress.webp"
+                   srcset="shots/watch-progress.webp 1x, shots/watch-progress@2x.webp 2x"
+                   width="208" height="248" loading="lazy"
+                   alt="The watch progress page on day 62 of 90: 199.8 lbs, down 3.2 over the fortnight, 14.8 lbs to goal, with today's deficit and protein beneath.">
+              <span class="watch-glare"></span>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Where you stand</b>Day, weight, the fortnight's direction and how far is left — without reaching for your phone.</figcaption>
       </figure>
     </div>
   </div>
