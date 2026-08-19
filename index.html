@@ -11,6 +11,13 @@
 <meta property="og:description" content="A focused weight-loss tracker for iPhone. Works with no account, keeps your log on your phone, and shows where every number comes from.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="style.css">
+<!-- Vendored, not a CDN: the page makes no third-party request, which a page about a privacy
+     product should be able to say of itself. All three defer, so nothing blocks first paint;
+     js/site.js gates every animation on prefers-reduced-motion and the page is complete without
+     any of them. -->
+<script defer src="js/vendor/gsap.min.js"></script>
+<script defer src="js/vendor/ScrollTrigger.min.js"></script>
+<script defer src="js/site.js"></script>
 </head>
 <body>
 
@@ -30,7 +37,10 @@
     <div class="hero-grid">
       <div>
         <p class="eyebrow">FOR IPHONE</p>
-        <h1>A weight loss challenge that shows its working.</h1>
+        <!-- "working" carries a drawn copper underline — the one word holding the double meaning
+             the whole product hangs on. A single word so the span can never wrap across lines and
+             leave the stroke behind. -->
+        <h1>A weight loss challenge that shows its <span class="uline">working<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 26 4.5, 58 3.5, 98 6.5"/></svg></span>.</h1>
         <p class="lede">
           Say where you are going and how fast. Shred works out the rest — and tells you
           exactly where every number came from.

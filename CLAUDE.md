@@ -5,9 +5,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 The marketing, privacy and support site for the Shred iPhone app, served by GitHub Pages from
-`main` at the repo root. Four hand-written files — `index.html`, `privacy.html`, `support.html`,
-`style.css` — plus generated screenshots in `shots/`. No build step, no framework, no JavaScript,
-no dependencies. `.nojekyll` disables Jekyll processing; pushing to `main` publishes.
+`main` at the repo root. Hand-written files — `index.html`, `privacy.html`, `support.html`,
+`style.css`, `js/site.js` — plus generated screenshots in `shots/` and a vendored copy of GSAP in
+`js/vendor/`. No build step, no framework, no CDN, no runtime dependency beyond the vendored
+files. `.nojekyll` disables Jekyll processing; pushing to `main` publishes.
 
 ## Commands
 
@@ -53,6 +54,17 @@ calorie target is derived) are product claims. Check them against the app before
   row, both built as rail, black border, display. A render would be a few hundred kilobytes that
   fits one page width and one theme. The gallery deliberately keeps flat `.shot` frames; three
   drawn bezels in a row is chrome around chrome.
+- **Motion is an enhancement, decided in JS.** `index.html` (only — the document pages stay
+  static) loads vendored GSAP + ScrollTrigger and `js/site.js`, all deferred. Three rules keep it
+  honest. Nothing is pre-hidden in CSS: every initial state is set from `site.js`, so no JS, a
+  missing file, or an old browser all land on the complete static page. Reduced motion is checked
+  in `site.js` via `gsap.matchMedia`, not the stylesheet — the CSS `prefers-reduced-motion` block
+  kills CSS animations but cannot stop GSAP's inline styles, so the gate has to guard the tweens.
+  And never tween `transform` on `.phone-body` or set the tilt as a matrix: the pose lives in the
+  `--ry`/`--rx`/`--rz` custom properties (read from computed style so the breakpoint overrides in
+  `style.css` stay the source of truth), and writing a transform directly would disconnect them
+  permanently. GSAP is vendored, not CDN-loaded, so the page keeps making no third-party request —
+  the privacy page's promises should hold for the site itself.
 - **Never set horizontal padding with the `padding` shorthand on an element that also carries
   `.wrap`.** `.hero`, `.gallery` and `.doc` all do, at equal specificity and later in the file, and
   for a while they were silently zeroing `.wrap`'s inset — every page ran flush to the edge on a
